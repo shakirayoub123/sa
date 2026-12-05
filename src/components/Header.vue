@@ -406,9 +406,17 @@ export default {
   left: 50%; top: 50%;
   width: calc(var(--u) * 1672);
   height: calc(var(--u) * 941);
+  max-width: 1280px;
+  box-sizing: border-box;
   transform: translate(-50%, -50%);
 }
-.copy { position: absolute; left: calc(var(--u) * 132); top: calc(var(--u) * 150); width: calc(var(--u) * 560); }
+.copy {
+  position: absolute;
+  left: clamp(20px, 4vw, 32px);
+  top: calc(var(--u) * 150);
+  width: calc(var(--u) * 560);
+  max-width: 560px;
+}
 
 .hbadge {
   display: inline-flex; align-items: center; gap: calc(var(--u) * 10);
@@ -509,8 +517,9 @@ export default {
 /* ---------- Stats ---------- */
 .stats {
   position: absolute;
-  left: calc(var(--u) * 132); top: calc(var(--u) * 798);
-  width: calc(var(--u) * 1428); height: calc(var(--u) * 60);
+  left: clamp(20px, 4vw, 32px); right: clamp(20px, 4vw, 32px);
+  top: calc(var(--u) * 798);
+  width: auto; height: calc(var(--u) * 60);
   display: grid; grid-template-columns: 240fr 290fr 313fr 312fr 273fr;
 }
 .stat {

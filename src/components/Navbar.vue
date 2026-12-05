@@ -109,7 +109,8 @@ export default {
 <style scoped>
 .sa-nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-  padding: 16px 16px 0;
+  padding: 16px clamp(20px, 4vw, 32px) 0;
+  box-sizing: border-box;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   font-family: 'Inter', 'Roboto', system-ui, sans-serif;
 }
@@ -118,8 +119,8 @@ export default {
 @keyframes navIn { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
 
 .sa-nav__bar {
-  max-width: 1440px; margin: 0 auto;
-  height: 74px; padding: 0 8px 0 30px;
+  max-width: 1280px; margin: 0 auto;
+  height: 74px; padding: 0 8px 0 24px;
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
   border-radius: 999px;
   background: rgba(16, 10, 34, 0.62);
@@ -206,7 +207,7 @@ export default {
 @media (max-width: 960px) {
   .sa-links, .sa-actions > .sa-cta { display: none; }
   .sa-burger { display: flex; }
-  .sa-nav { padding: 10px 10px 0; }
+  .sa-nav { padding: 10px clamp(16px, 4vw, 24px) 0; }
   .sa-nav__bar { height: 64px; padding: 0 8px 0 16px; }
   .sa-brand__logo { width: 42px; height: 42px; }
 }
@@ -216,9 +217,11 @@ export default {
   position: fixed; inset: 0; z-index: 60;
   background: rgba(5, 1, 12, 0.6);
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  padding: 12px;
+  padding: 12px clamp(16px, 4vw, 24px);
+  box-sizing: border-box;
 }
 .sa-mobile__panel {
+  max-width: 1280px; margin: 0 auto;
   border-radius: 24px; padding: 18px;
   background: #120524; border: 1px solid rgba(168, 85, 247, 0.25);
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9);

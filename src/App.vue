@@ -5,12 +5,83 @@
         <component :is="Component" />
       </transition>
     </router-view>
-    
+
     <a href="#" id="moveTop" class="fixed right-6 bottom-6 z-50 p-4 border border-[#693B93] bg-[#0B0410] shadow-[0_0_15px_-3px_rgba(105,59,147,0.6)] rounded-full text-[#a855f7] text-2xl hover:bg-[#693B93] hover:text-white transition-all duration-300 hidden">
       <i class="fa-solid fa-arrow-up"></i>
     </a>
   </div>
 </template>
+
+<style>
+/* ---------- Global smooth hover & transition polish ---------- */
+:root {
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth default for links/buttons across Tailwind-styled sections */
+a,
+button:not([class*="xp__"]):not([class*="fq__"]):not([class*="sv__"]):not([class*="pf"]):not([class*="cc"]):not([class*="sk__"]):not([class*="cert"]) {
+  transition:
+    color 0.4s var(--ease-standard),
+    background-color 0.4s var(--ease-standard),
+    border-color 0.4s var(--ease-standard),
+    box-shadow 0.45s var(--ease-standard),
+    transform 0.45s var(--ease-smooth),
+    opacity 0.4s var(--ease-standard),
+    filter 0.4s var(--ease-standard);
+}
+
+/* Smooth Tailwind form inputs */
+input, textarea, select {
+  transition:
+    border-color 0.35s var(--ease-standard),
+    box-shadow 0.4s var(--ease-standard),
+    background-color 0.35s var(--ease-standard),
+    color 0.35s var(--ease-standard);
+}
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+}
+
+/* Smooth image hover for Tailwind-driven cards (Experience, Portfolio, Certs grids) */
+img {
+  transition: transform 0.6s var(--ease-smooth), filter 0.6s var(--ease-standard);
+}
+
+/* Smooth icon rotation / translate on anchor hover */
+a i, button i {
+  transition:
+    transform 0.45s var(--ease-smooth),
+    color 0.4s var(--ease-standard);
+}
+
+/* Tailwind's `transition-*` defaults are 150ms — bump to feel luxurious */
+.transition-all,
+.transition-colors,
+.transition-opacity,
+.transition-transform,
+.transition-shadow {
+  transition-duration: 400ms !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Page route transition polish */
+.page-enter-active, .page-leave-active {
+  transition: opacity 0.45s var(--ease-standard), transform 0.6s var(--ease-smooth);
+}
+.page-enter-from { opacity: 0; transform: translateY(14px); }
+.page-leave-to   { opacity: 0; transform: translateY(-10px); }
+
+/* Smooth scroll between in-page anchors */
+html { scroll-behavior: smooth; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
 
 <script>
 export default {
