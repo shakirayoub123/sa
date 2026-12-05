@@ -1,136 +1,138 @@
 <template>
-  <section class="space-section py-24 relative overflow-hidden flex flex-col items-center border-t border-[#693B93]/20" id="skills">
-
-    <!-- Stars + shooting stars -->
-    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <span v-for="s in stars" :key="s.id" class="star"
-            :style="{ left: s.x + '%', top: s.y + '%', width: s.size + 'px', height: s.size + 'px', background: s.color, boxShadow: '0 0 ' + s.size * 3 + 'px ' + s.color, animationDelay: s.delay + 's', animationDuration: s.dur + 's' }"></span>
-      <span class="shoot" style="top:8%; left:70%; animation-delay:2s"></span>
-      <span class="shoot" style="top:22%; left:92%; animation-delay:9s"></span>
-      <span class="shoot" style="top:5%; left:40%; animation-delay:15s"></span>
+  <section class="sk" id="skills" ref="root" :class="{ 'is-in': inView }">
+    <div class="sk__bg" aria-hidden="true">
+      <div class="sk__glow sk__glow--a"></div>
+      <div class="sk__glow sk__glow--b"></div>
+      <div class="sk__grid"></div>
     </div>
 
-    <!-- Title -->
-    <div class="text-center z-20 mb-12 px-4 relative">
-      <h2 class="text-3xl md:text-5xl font-light text-white mb-4 tracking-wide">
-        I'm currently looking to join a <span class="text-[#A855F7] font-medium drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]">cross-functional</span> team
-      </h2>
-      <p class="text-gray-300 text-sm md:text-lg font-light tracking-widest">
-        that values improving people's lives through scalable architecture
-      </p>
-    </div>
-
-    <div class="scene relative w-full max-w-6xl mx-auto">
-
-      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 690" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <path id="orbA" d="M70,507 a430,132 0 1,0 860,0 a430,132 0 1,0 -860,0" />
-          <path id="orbB" d="M115,507 a385,122 0 1,0 770,0 a385,122 0 1,0 -770,0" />
-          <path id="orbC" d="M160,507 a340,112 0 1,0 680,0 a340,112 0 1,0 -680,0" />
-          <path id="orbD" d="M200,455 a300,100 0 1,0 600,0 a300,100 0 1,0 -600,0" />
-
-          <linearGradient id="ringFade" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stop-color="#8B4FD0" stop-opacity="0.12" />
-            <stop offset="1" stop-color="#A56BE8" stop-opacity="0.95" />
-          </linearGradient>
-          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#F5E1A4" /><stop offset="0.5" stop-color="#C99A3C" /><stop offset="1" stop-color="#7A5A1E" />
-          </linearGradient>
-          <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#5B8DEF" /><stop offset="1" stop-color="#1B2F6B" />
-          </linearGradient>
-          <radialGradient id="silver" cx="0.35" cy="0.3" r="0.8">
-            <stop offset="0" stop-color="#FFFFFF" /><stop offset="0.6" stop-color="#A9A3B8" /><stop offset="1" stop-color="#4A4560" />
-          </radialGradient>
-          <radialGradient id="moon" cx="0.35" cy="0.3" r="0.9">
-            <stop offset="0" stop-color="#F1ECFA" /><stop offset="0.6" stop-color="#9C93B5" /><stop offset="1" stop-color="#2E2748" />
-          </radialGradient>
-
-          <!-- Communications satellite -->
-          <g id="sat">
-            <path d="M-4,-3.5 H4 V3.5 H-4 Z" fill="url(#gold)" stroke="#fff" stroke-opacity="0.4" stroke-width="0.4" />
-            <path d="M-4,0 H-7 M4,0 H7" stroke="#C8C4D6" stroke-width="0.7" />
-            <rect x="-19" y="-4.5" width="12" height="9" fill="url(#panel)" stroke="#9CC0FF" stroke-width="0.4" />
-            <rect x="7" y="-4.5" width="12" height="9" fill="url(#panel)" stroke="#9CC0FF" stroke-width="0.4" />
-            <path d="M-15,-4.5 V4.5 M-11,-4.5 V4.5 M-19,0 H-7 M15,-4.5 V4.5 M11,-4.5 V4.5 M7,0 H19" stroke="#9CC0FF" stroke-width="0.3" opacity="0.7" />
-            <path d="M0,-3.5 V-6" stroke="#C8C4D6" stroke-width="0.5" />
-            <ellipse cx="0" cy="-7" rx="3" ry="1.4" fill="#E6E2F0" />
-            <circle r="0.9" fill="#FF5470" class="blink" />
-          </g>
-          <!-- Sputnik style -->
-          <g id="sput">
-            <path d="M0,0 L-13,-6 M0,0 L-13,6 M0,0 L13,-6 M0,0 L13,6" stroke="#C8C4D6" stroke-width="0.6" />
-            <circle r="4" fill="url(#silver)" />
-          </g>
-          <!-- Cubesat -->
-          <g id="cube">
-            <rect x="-3" y="-3" width="6" height="6" fill="url(#gold)" stroke="#fff" stroke-opacity="0.4" stroke-width="0.3" />
-            <rect x="-11" y="-2" width="7" height="4" fill="url(#panel)" stroke="#9CC0FF" stroke-width="0.3" />
-            <rect x="4" y="-2" width="7" height="4" fill="url(#panel)" stroke="#9CC0FF" stroke-width="0.3" />
-            <circle cx="0" cy="0" r="0.7" fill="#5CFFB0" class="blink" />
-          </g>
-          <!-- Moon -->
-          <g id="moonbody"><circle r="7" fill="url(#moon)" /><circle cx="-2" cy="-1" r="1.4" fill="#000" opacity="0.15" /><circle cx="2.4" cy="2" r="1" fill="#000" opacity="0.15" /></g>
-        </defs>
-
-        <!-- Rings -->
-        <g fill="none" stroke="url(#ringFade)" stroke-width="1.4">
-          <use href="#orbA" class="ring" />
-          <use href="#orbB" class="ring" style="animation-delay:1s" />
-          <use href="#orbC" class="ring" style="animation-delay:2s" />
-        </g>
-        <use href="#orbA" fill="none" stroke="#D8B4FE" stroke-width="1.6" class="ring-scan" />
-        <g fill="none" stroke="#8B4FD0" stroke-opacity="0.22" stroke-width="1">
-          <ellipse cx="500" cy="455" rx="300" ry="100" />
-          <ellipse cx="500" cy="465" rx="290" ry="95" />
-        </g>
-
-        <!-- Data lines into orb -->
-        <g fill="none">
-          <g stroke="#693B93" stroke-width="1.1" opacity="0.5">
-            <path v-for="(p, i) in lines" :key="'t' + i" :d="p" />
-          </g>
-          <g class="flow" stroke="#D8B4FE" stroke-width="2.5" opacity="0.8">
-            <path v-for="(p, i) in lines" :key="'f' + i" :d="p" :style="{ animationDelay: i * -1.3 + 's' }" />
-          </g>
-        </g>
-
-        <!-- Orbiting objects: depth via scale + opacity (bottom = near, top = far) -->
-        <g v-for="(o, i) in orbiters" :key="'o' + i">
-          <animateMotion :dur="o.dur + 's'" :begin="o.begin + 's'" repeatCount="indefinite" :rotate="o.type === 'sat' || o.type === 'cube' ? 'auto' : '0'">
-            <mpath :href="'#' + o.path" />
-          </animateMotion>
-          <g>
-            <animateTransform attributeName="transform" type="scale" values="0.85;1.25;0.85;0.6;0.85" keyTimes="0;0.25;0.5;0.75;1" :dur="o.dur + 's'" :begin="o.begin + 's'" repeatCount="indefinite" />
-            <animate attributeName="opacity" values="0.85;1;0.85;0.4;0.85" keyTimes="0;0.25;0.5;0.75;1" :dur="o.dur + 's'" :begin="o.begin + 's'" repeatCount="indefinite" />
-            <g v-if="o.type === 'tech'">
-              <rect x="-11" y="-11" width="22" height="22" rx="5" fill="#2A1745" stroke="#8B4FD0" stroke-opacity="0.7" />
-              <text text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="700" fill="#D8B4FE">{{ o.label }}</text>
-            </g>
-            <use v-else :href="'#' + o.type" :transform="'scale(' + o.s + ')'" />
-          </g>
-        </g>
-      </svg>
-
-      <!-- Bubbles + orb (HTML layer, orb hides the far side of orbits) -->
-      <div class="absolute inset-0 pointer-events-none">
-        <div v-for="(b, i) in row1" :key="'r1' + i" class="bubble" :style="{ left: b.x + '%', top: '6.8%', animationDelay: i * 0.25 + 's' }">
-          <i v-if="b.fa" :class="[b.fa, b.color]" class="text-xl md:text-3xl"></i>
-          <span v-else :class="b.color" class="font-semibold text-[10px] md:text-base">{{ b.text }}</span>
+    <div class="sk__wrap">
+      <!-- ===== Heading ===== -->
+      <header class="sk__head">
+        <div>
+          <span class="eyebrow ani" style="--i:0"><span class="eyebrow__num">01.</span>Technical Expertise</span>
+          <h2 class="sk__title ani" style="--i:1">
+            Engineering across the
+            <span class="grad">full enterprise</span> stack
+          </h2>
         </div>
-        <div v-for="(b, i) in row2" :key="'r2' + i" class="bubble" :style="{ left: b.x + '%', top: '15.4%', animationDelay: i * 0.3 + 's' }">
-          <i v-if="b.fa" :class="[b.fa, b.color]" class="text-xl md:text-3xl"></i>
-          <span v-else :class="b.color" class="font-semibold text-[9px] md:text-sm">{{ b.text }}</span>
-        </div>
+        <p class="sk__sub ani" style="--i:2">
+          From Salesforce platform engineering to AI agents and modern
+          full-stack apps — a toolkit built for shipping production software.
+        </p>
+      </header>
 
-        <div class="orb-wrap" style="left:50%; top:66%;">
-          <div class="orb-glow"></div>
-          <div class="orb">
-            <div class="orb-swirl"></div>
-            <div class="orb-rim"></div>
-            <div class="orb-shine"></div>
-            <img src="../assets/sa-logo.png" alt="SA Logo" class="relative z-10 h-1/3 w-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.8)]" />
+      <!-- ===== Bento ===== -->
+      <div class="bento">
+
+        <!-- Salesforce -->
+        <article class="card card--sf ani" style="--i:3" @mousemove="spot">
+          <div class="card__head">
+            <span class="ico ico--sky"><i class="fa-brands fa-salesforce"></i></span>
+            <span class="kicker">Core Platform</span>
           </div>
+          <h3>Salesforce Platform</h3>
+          <p>Enterprise CRM across Sales, Service &amp; Health Cloud. LWC, Apex, Flows, OmniStudio and integration patterns.</p>
+
+          <div class="sf-vis" aria-hidden="true">
+            <div class="sf-vis__ring sf-vis__ring--1"></div>
+            <div class="sf-vis__ring sf-vis__ring--2"></div>
+            <div class="sf-vis__core"><img :src="cdn + 'salesforce/salesforce-original.svg'" alt="" /></div>
+            <div class="sf-vis__orbit">
+              <span v-for="(t, i) in sfTags" :key="t" class="sf-vis__chip" :style="{ '--a': (i * 360 / sfTags.length) + 'deg' }">
+                <span>{{ t }}</span>
+              </span>
+            </div>
+          </div>
+
+          <ul class="chips">
+            <li v-for="c in ['Sales Cloud', 'Service Cloud', 'Health Cloud', 'Experience Cloud']" :key="c">{{ c }}</li>
+          </ul>
+        </article>
+
+        <!-- AI -->
+        <article class="card card--ai ani" style="--i:4" @mousemove="spot">
+          <div class="card__head">
+            <span class="ico ico--violet"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <span class="kicker">AI &amp; Automation</span>
+          </div>
+          <h3>Agentforce &amp; AI Agents</h3>
+          <div class="term" aria-hidden="true">
+            <div class="term__bar"><i></i><i></i><i></i><span>agentforce.run</span></div>
+            <p><span class="c-v">agent</span>.ask(<span class="c-s">"{{ typed }}</span><span class="caret"></span><span class="c-s">"</span>)</p>
+            <p class="term__out"><i class="fa-solid fa-circle-check"></i> Action resolved · 1.2s</p>
+          </div>
+        </article>
+
+        <!-- How I work -->
+        <article class="card card--look ani" style="--i:5" @mousemove="spot">
+          <div class="card__head">
+            <span class="ico ico--green"><i class="fa-solid fa-rocket"></i></span>
+            <span class="kicker">How I work</span>
+          </div>
+          <h3>Shipping with craft</h3>
+          <ul class="checks">
+            <li><i class="fa-solid fa-check"></i>Clean architecture &amp; maintainable code</li>
+            <li><i class="fa-solid fa-check"></i>Cross-functional collaboration end to end</li>
+            <li><i class="fa-solid fa-check"></i>Production-ready, scale-tested delivery</li>
+          </ul>
+          <div class="look__cta">
+            <router-link to="/#portfolio" class="btn btn--primary">See my work <i class="fa-solid fa-arrow-right"></i></router-link>
+            <a href="/Shakir_Ayoub_B.docx" download class="btn btn--ghost"><i class="fa-solid fa-download"></i> Resume</a>
+          </div>
+        </article>
+
+        <!-- MERN -->
+        <article class="card card--mern ani" style="--i:6" @mousemove="spot">
+          <div class="card__head">
+            <span class="ico ico--cyan"><i class="fa-brands fa-react"></i></span>
+            <span class="kicker">Full-Stack</span>
+          </div>
+          <h3>MERN &amp; Python</h3>
+          <p>Modern web apps, APIs &amp; services end to end.</p>
+          <div class="stack" aria-hidden="true">
+            <span v-for="s in stack" :key="s.n" class="stack__item" :title="s.n">
+              <img :src="cdn + s.p" :alt="s.n" />
+            </span>
+          </div>
+        </article>
+
+        <!-- Integrations -->
+        <article class="card card--int ani" style="--i:7" @mousemove="spot">
+          <div class="card__head">
+            <span class="ico ico--indigo"><i class="fa-solid fa-diagram-project"></i></span>
+            <span class="kicker">Integrations</span>
+          </div>
+          <h3>Connected Systems</h3>
+          <div class="flow" aria-hidden="true">
+            <span class="flow__node">CRM</span>
+            <span class="flow__line"><i></i></span>
+            <span class="flow__node flow__node--hub"><i class="fa-solid fa-bolt"></i></span>
+            <span class="flow__line"><i></i></span>
+            <span class="flow__node">API</span>
+          </div>
+          <p class="muted">REST · SOAP · OpenAI · Platform Events</p>
+        </article>
+
+        <!-- Numbers -->
+        <article class="card card--num ani" style="--i:8" @mousemove="spot">
+          <div class="num">
+            <b>{{ years }}<span>+</span></b>
+            <small>Years of experience</small>
+          </div>
+          <div class="num">
+            <b>{{ projects }}<span>+</span></b>
+            <small>Enterprise projects</small>
+          </div>
+        </article>
+      </div>
+
+      <!-- ===== Marquee ===== -->
+      <div class="marquee ani" style="--i:9" aria-label="Technologies">
+        <div class="marquee__track">
+          <span v-for="(m, i) in marquee.concat(marquee)" :key="i" class="marquee__item">
+            <img v-if="m.p" :src="cdn + m.p" alt="" /><i v-else :class="m.fa"></i>{{ m.n }}
+          </span>
         </div>
       </div>
     </div>
@@ -138,155 +140,400 @@
 </template>
 
 <script>
+const CDN = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/'
+const PROMPTS = ['Qualify this lead', 'Summarize the case', 'Draft a follow-up', 'Book a demo slot']
+
 export default {
   name: 'SkillsVisual',
   data() {
     return {
-      stars: [],
-      row1: [
-        { x: 33.6, fa: 'fab fa-figma', color: 'text-pink-400' },
-        { x: 38.9, fa: 'fab fa-react', color: 'text-cyan-400' },
-        { x: 44.3, text: 'C', color: 'text-blue-400' },
-        { x: 50, fa: 'fab fa-node-js', color: 'text-green-500' },
-        { x: 55.1, text: 'Rx', color: 'text-purple-400' },
-        { x: 60.4, fa: 'fab fa-js', color: 'text-yellow-300' },
-        { x: 65.8, fa: 'fab fa-css3-alt', color: 'text-blue-500' }
+      cdn: CDN,
+      inView: false,
+      typed: '',
+      years: 0,
+      projects: 0,
+      sfTags: ['LWC', 'Apex', 'Flows', 'OmniStudio', 'SOQL', 'Agentforce'],
+      stack: [
+        { n: 'MongoDB', p: 'mongodb/mongodb-original.svg' },
+        { n: 'Express', p: 'express/express-original.svg' },
+        { n: 'React', p: 'react/react-original.svg' },
+        { n: 'Node.js', p: 'nodejs/nodejs-original.svg' },
+        { n: 'Python', p: 'python/python-original.svg' }
       ],
-      row2: [
-        { x: 36.3, text: 'Xd', color: 'text-pink-500' },
-        { x: 42.2, text: 'NEXT', color: 'text-gray-200' },
-        { x: 47.2, text: 'G', color: 'text-purple-400' },
-        { x: 52.7, text: 'Ai', color: 'text-orange-400' },
-        { x: 58.4, text: 'express', color: 'text-gray-200' },
-        { x: 63.8, text: 'mongo', color: 'text-green-400' }
-      ],
-      lines: [
-        'M370,132 C400,300 480,330 492,372',
-        'M425,132 C445,280 490,330 496,372',
-        'M475,132 C480,280 497,330 499,372',
-        'M535,132 C525,280 503,330 501,372',
-        'M590,132 C560,280 512,330 504,372',
-        'M645,132 C600,280 520,330 508,372'
-      ],
-      // type: sat | sput | cube | moonbody | tech ; s = scale
-      orbiters: [
-        { type: 'sat', path: 'orbA', dur: 70, begin: -10, s: 1.1 },
-        { type: 'sput', path: 'orbA', dur: 70, begin: -45, s: 1 },
-        { type: 'moonbody', path: 'orbA', dur: 110, begin: -75, s: 1.3 },
-        { type: 'tech', label: 'in', path: 'orbA', dur: 70, begin: -28 },
-        { type: 'cube', path: 'orbB', dur: 52, begin: -6, s: 1.2 },
-        { type: 'sat', path: 'orbB', dur: 52, begin: -34, s: 0.9 },
-        { type: 'tech', label: 'JS', path: 'orbB', dur: 52, begin: -20 },
-        { type: 'tech', label: '</>', path: 'orbB', dur: 52, begin: -44 },
-        { type: 'sat', path: 'orbC', dur: 42, begin: -14, s: 0.8 },
-        { type: 'cube', path: 'orbC', dur: 42, begin: -36, s: 1 },
-        { type: 'tech', label: 'Xd', path: 'orbC', dur: 42, begin: -25 },
-        { type: 'sput', path: 'orbD', dur: 34, begin: -8, s: 0.8 },
-        { type: 'tech', label: 'Ai', path: 'orbD', dur: 34, begin: -24 }
+      marquee: [
+        { n: 'Salesforce', p: 'salesforce/salesforce-original.svg' },
+        { n: 'React', p: 'react/react-original.svg' },
+        { n: 'Node.js', p: 'nodejs/nodejs-original.svg' },
+        { n: 'JavaScript', p: 'javascript/javascript-original.svg' },
+        { n: 'TypeScript', p: 'typescript/typescript-original.svg' },
+        { n: 'MongoDB', p: 'mongodb/mongodb-original.svg' },
+        { n: 'PostgreSQL', p: 'postgresql/postgresql-original.svg' },
+        { n: 'Python', p: 'python/python-original.svg' },
+        { n: 'AWS', fa: 'fa-brands fa-aws' },
+        { n: 'Git', p: 'git/git-original.svg' },
+        { n: 'Vue', p: 'vuejs/vuejs-original.svg' },
+        { n: 'Tailwind', p: 'tailwindcss/tailwindcss-original.svg' }
       ]
     }
   },
   mounted() {
-    const colors = ['#FFFFFF', '#E9D5FF', '#C4B5FD', '#BAE6FD', '#FDE68A']
-    this.stars = Array.from({ length: 90 }, (_, id) => ({
-      id,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 1.8 + 0.5,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      delay: Math.random() * 6,
-      dur: 2.5 + Math.random() * 4
-    }))
+    this.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    this.io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !this.inView) {
+        this.inView = true
+        this.count()
+        this.type()
+      }
+    }, { threshold: 0.2 })
+    this.io.observe(this.$refs.root)
+  },
+  beforeUnmount() {
+    this.io && this.io.disconnect()
+    clearTimeout(this.typeT)
+    cancelAnimationFrame(this.raf)
+  },
+  methods: {
+    spot(e) {
+      const r = e.currentTarget.getBoundingClientRect()
+      e.currentTarget.style.setProperty('--mx', (e.clientX - r.left) + 'px')
+      e.currentTarget.style.setProperty('--my', (e.clientY - r.top) + 'px')
+    },
+    count() {
+      if (this.reduced) { this.years = 5; this.projects = 20; return }
+      const t0 = performance.now() + 500
+      const step = now => {
+        const t = Math.min(Math.max((now - t0) / 1400, 0), 1)
+        const e = 1 - Math.pow(1 - t, 3)
+        this.years = Math.round(5 * e)
+        this.projects = Math.round(20 * e)
+        if (t < 1) this.raf = requestAnimationFrame(step)
+      }
+      this.raf = requestAnimationFrame(step)
+    },
+    type() {
+      if (this.reduced) { this.typed = PROMPTS[0]; return }
+      let p = 0, i = 0, del = false
+      const tick = () => {
+        const word = PROMPTS[p]
+        if (!del) {
+          i++
+          this.typed = word.slice(0, i)
+          if (i === word.length) { del = true; this.typeT = setTimeout(tick, 1800); return }
+        } else {
+          i--
+          this.typed = word.slice(0, i)
+          if (i === 0) { del = false; p = (p + 1) % PROMPTS.length }
+        }
+        this.typeT = setTimeout(tick, del ? 35 : 70)
+      }
+      this.typeT = setTimeout(tick, 900)
+    }
   }
 }
 </script>
 
 <style scoped>
-.space-section {
-  background:
-    radial-gradient(ellipse 60% 40% at 15% 20%, rgba(88, 40, 160, 0.28), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 88% 70%, rgba(30, 60, 150, 0.22), transparent 70%),
-    radial-gradient(ellipse 70% 50% at 50% 95%, rgba(120, 60, 200, 0.25), transparent 70%),
-    #0B0616;
-}
-.scene { aspect-ratio: 1000 / 690; }
-
-/* Stars */
-.star { position: absolute; border-radius: 9999px; opacity: 0.2; animation: twinkle 4s ease-in-out infinite; will-change: transform, opacity; transform: translateZ(0); }
-@keyframes twinkle { 0%, 100% { opacity: 0.1; transform: scale(0.8) translateZ(0); } 50% { opacity: 0.95; transform: scale(1.3) translateZ(0); } }
-
-/* Shooting stars: brief streak, long pause */
-.shoot {
-  position: absolute; width: 90px; height: 1.5px; opacity: 0;
-  background: linear-gradient(90deg, transparent, #fff);
-  transform: rotate(-35deg);
-  animation: shoot 18s linear infinite;
-}
-@keyframes shoot {
-  0% { opacity: 0; transform: rotate(-35deg) translateX(0); }
-  2% { opacity: 1; }
-  7% { opacity: 0; transform: rotate(-35deg) translateX(-320px); }
-  100% { opacity: 0; transform: rotate(-35deg) translateX(-320px); }
+/* Custom class names only — global Bootstrap overrides .card/.badge/.btn. */
+.sk {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: clamp(48px, 7vh, 80px) 0;
+  color: #f4f1fb;
+  font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+  background: #0c0619;
 }
 
-/* Rings */
-.ring { animation: ringPulse 5s ease-in-out infinite alternate; will-change: opacity; }
-@keyframes ringPulse { from { opacity: 0.55; } to { opacity: 1; } }
-.ring-scan { stroke-dasharray: 40 1400; opacity: 0.6; animation: scan 14s linear infinite; will-change: stroke-dashoffset; stroke-width: 2.2px; }
-@keyframes scan { to { stroke-dashoffset: -1440; } }
+/* ---------- Background ---------- */
+.sk__bg { position: absolute; inset: 0; pointer-events: none; }
+.sk__glow { position: absolute; border-radius: 999px; filter: blur(130px); }
+.sk__glow--a { width: 45vw; height: 45vw; left: -15vw; top: -10vw; background: rgba(109, 40, 217, 0.22); }
+.sk__glow--b { width: 40vw; height: 40vw; right: -12vw; bottom: -14vw; background: rgba(168, 85, 247, 0.16); }
+.sk__grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 10%, transparent 75%);
+}
 
-/* Satellite beacon */
-.blink { animation: blink 1.6s steps(1) infinite; will-change: opacity; }
-@keyframes blink { 50% { opacity: 0.1; } }
+.sk__wrap { position: relative; z-index: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); box-sizing: border-box; }
 
-/* Data flow */
-.flow path { stroke-dasharray: 6 60; animation: dashFlow 4s linear infinite; will-change: stroke-dashoffset; }
-@keyframes dashFlow { to { stroke-dashoffset: -198; } }
+/* ---------- Heading ---------- */
+.sk__head {
+  display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(20px, 3vw, 44px); align-items: end;
+  margin-bottom: clamp(22px, 3.5vh, 40px);
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 32px; padding: 0 14px 0 10px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; color: #c084fc;
+  background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.28);
+}
+.eyebrow__num {
+  font-family: ui-monospace, 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px; font-weight: 700; color: #9857D3;
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(152, 87, 211, 0.15);
+}
+.sk__title {
+  margin: 14px 0 0;
+  font-family: 'Montserrat', sans-serif; font-weight: 700;
+  font-size: clamp(1.6rem, 2.7vw, 2.5rem); line-height: 1.14; letter-spacing: -0.02em; color: #fff;
+  max-width: 24ch;
+}
+.grad {
+  background: linear-gradient(90deg, #a855f7, #c084fc 30%, #f0abfc 50%, #a855f7 70%, #c084fc);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer { to { background-position: 200% center; } }
+.sk__sub { margin: 0; max-width: 420px; justify-self: end; font-size: clamp(14px, 1vw, 15.5px); line-height: 1.6; color: #b9b3c9; }
 
-/* Bubbles */
-.bubble {
-  position: absolute; width: 4.3%; aspect-ratio: 1; transform: translate(-50%, -50%) translateZ(0);
-  border-radius: 9999px; background: #1E1830;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 18px rgba(168, 85, 247, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  animation: bob 5s ease-in-out infinite; will-change: transform;
+/* ---------- Bento ---------- */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, auto);
+  gap: 14px;
 }
-@keyframes bob { 0%, 100% { transform: translate(-50%, -50%) translateY(0) translateZ(0); } 50% { transform: translate(-50%, -50%) translateY(-6px) translateZ(0); } }
+.card {
+  --mx: 50%; --my: 50%;
+  position: relative; overflow: hidden;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(34, 18, 62, 0.75), rgba(16, 8, 32, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+  isolation: isolate;
+}
+/* mouse-follow spotlight + gradient border */
+.card::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(168, 85, 247, 0.16), transparent 45%);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(216, 180, 254, 0.75), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.card:hover { transform: translateY(-4px); }
+.card:hover::before, .card:hover::after { opacity: 1; }
 
-/* Orb: planet-like core */
-.orb-wrap { position: absolute; width: 17.6%; aspect-ratio: 1; transform: translate(-50%, -50%) translateZ(0); animation: orbFloat 7s ease-in-out infinite; will-change: transform; }
-@keyframes orbFloat { 0%, 100% { transform: translate(-50%, -50%) translateY(0) translateZ(0); } 50% { transform: translate(-50%, -50%) translateY(-10px) translateZ(0); } }
-.orb-glow {
-  position: absolute; inset: -50%; border-radius: 9999px;
-  background: radial-gradient(circle, rgba(139, 79, 208, 0.55) 0%, rgba(90, 40, 150, 0.25) 40%, transparent 70%);
-  animation: glow 5s ease-in-out infinite alternate; will-change: transform, opacity; transform: translateZ(0);
+.card h3 { margin: 12px 0 0; font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+.card p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.55; color: #b4aec4; }
+.card p.muted { font-size: 12px; color: #9e98b0; }
+.card__head { display: flex; align-items: center; gap: 10px; }
+.kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #a39cb6; }
+.ico {
+  width: 36px; height: 36px; border-radius: 11px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
-@keyframes glow { from { transform: scale(0.92) translateZ(0); opacity: 0.7; } to { transform: scale(1.1) translateZ(0); opacity: 1; } }
-.orb {
-  position: relative; width: 100%; height: 100%; border-radius: 9999px; overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(circle at 35% 30%, #7C4CC0 0%, #43257F 45%, #1B0E44 100%);
-  box-shadow: 0 0 70px rgba(139, 79, 208, 0.55), 0 0 0 1px rgba(216, 180, 254, 0.25);
+.ico--sky { color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+.ico--violet { color: #c084fc; background: rgba(168, 85, 247, 0.14); }
+.ico--green { color: #34d399; background: rgba(52, 211, 153, 0.12); }
+.ico--cyan { color: #61dafb; background: rgba(97, 218, 251, 0.12); }
+.ico--indigo { color: #a5b4fc; background: rgba(129, 140, 248, 0.14); }
+
+/* layout */
+.bento { grid-auto-flow: dense; }
+.card--sf { grid-column: span 5; grid-row: span 3; display: flex; flex-direction: column; }
+.card--ai { grid-column: span 4; }
+.card--look { grid-column: span 3; grid-row: span 3; display: flex; flex-direction: column; }
+.card--mern { grid-column: span 2; }
+.card--int { grid-column: span 2; }
+.card--num { grid-column: span 4; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+/* second row: mern + int share the AI column width (4) */
+@media (min-width: 1101px) {
+  .card--mern, .card--int { padding: 22px; }
+  .card--mern h3, .card--int h3 { font-size: 17px; }
+  .card--mern p { font-size: 13px; }
 }
-/* slowly rotating cloud bands */
-.orb-swirl {
-  position: absolute; inset: -20%; border-radius: 9999px; opacity: 0.35; mix-blend-mode: soft-light;
-  background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.7), transparent 25%, rgba(200,150,255,0.6) 50%, transparent 70%, rgba(255,255,255,0.5), transparent);
-  animation: spin 40s linear infinite; will-change: transform; transform: translateZ(0);
+
+/* Salesforce visual */
+.sf-vis { position: relative; flex: 1; min-height: 160px; margin: 12px 0 4px; display: grid; place-items: center; }
+.sf-vis__ring { position: absolute; border-radius: 50%; border: 1px dashed rgba(192, 132, 252, 0.3); }
+.sf-vis__ring--1 { width: 100px; height: 100px; animation: spin 30s linear infinite; }
+.sf-vis__ring--2 { width: 200px; height: 200px; border-style: solid; border-color: rgba(192, 132, 252, 0.14); }
+.sf-vis__core {
+  position: relative; z-index: 1; width: 72px; height: 72px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #d8b4fe, #9333ea 45%, #3b0764);
+  box-shadow: 0 0 50px rgba(168, 85, 247, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.25);
+  animation: corePulse 4s ease-in-out infinite;
 }
-@keyframes spin { from { transform: rotate(0deg) translateZ(0); } to { transform: rotate(360deg) translateZ(0); } }
-/* atmosphere + terminator shadow */
-.orb-rim {
-  position: absolute; inset: 0; border-radius: 9999px;
-  background: radial-gradient(circle at 30% 25%, transparent 45%, rgba(10, 4, 30, 0.75) 100%);
-  box-shadow: inset 0 0 30px rgba(216, 180, 254, 0.45), inset -10px -14px 40px rgba(168, 105, 235, 0.35);
+.sf-vis__core img { width: 42px; }
+@keyframes corePulse { 50% { box-shadow: 0 0 80px rgba(168, 85, 247, 0.85), inset 0 0 24px rgba(255, 255, 255, 0.35); } }
+.sf-vis__orbit { position: absolute; width: 200px; height: 200px; animation: spin 40s linear infinite; }
+.sf-vis__chip {
+  position: absolute; left: 50%; top: 50%;
+  transform: rotate(var(--a)) translate(100px) rotate(calc(-1 * var(--a)));
 }
-.orb-shine {
-  position: absolute; top: 7%; left: 18%; width: 45%; height: 20%; border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14); filter: blur(5px); transform: rotate(-22deg);
+.sf-vis__chip span {
+  display: block; transform: translate(-50%, -50%);
+  padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  font-size: 12px; font-weight: 600; color: #f1ecfb;
+  background: rgba(24, 10, 46, 0.95); border: 1px solid rgba(192, 132, 252, 0.35);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.8);
+  animation: spin 40s linear infinite reverse;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.sf-vis__chip span { animation-name: counter; }
+@keyframes counter { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg); } }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.chips li {
+  padding: 6px 12px; border-radius: 999px; font-size: 12.5px; color: #ddd6ee;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* AI terminal */
+.term {
+  margin-top: 16px; border-radius: 14px; overflow: hidden;
+  background: rgba(6, 2, 14, 0.7); border: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: ui-monospace, 'JetBrains Mono', Consolas, monospace; font-size: 13.5px;
+}
+.term__bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.term__bar i { width: 9px; height: 9px; border-radius: 50%; background: #3f3a4f; }
+.term__bar i:nth-child(1) { background: #f87171; } .term__bar i:nth-child(2) { background: #fbbf24; } .term__bar i:nth-child(3) { background: #34d399; }
+.term__bar span { margin-left: 8px; font-size: 11.5px; color: #8a849b; }
+.term p { margin: 0; padding: 12px 14px 0; color: #e5e0f0; white-space: nowrap; overflow: hidden; }
+.term p.term__out { padding: 8px 14px 12px; color: #34d399; font-size: 12.5px; }
+.c-v { color: #c084fc; } .c-s { color: #fcd34d; }
+.caret { display: inline-block; width: 7px; height: 15px; margin: 0 1px -2px; background: #c084fc; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Looking for */
+.checks { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.checks li { display: flex; gap: 10px; font-size: 13.5px; line-height: 1.45; color: #d6d0e4; }
+.checks i {
+  flex: none; width: 20px; height: 20px; border-radius: 50%; margin-top: 1px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 10px;
+  color: #0c0619; background: linear-gradient(135deg, #c084fc, #a855f7);
+}
+.look__cta { margin-top: auto; padding-top: 16px; display: grid; gap: 8px; }
+.btn {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 42px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #fff; text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.btn--primary { background: linear-gradient(90deg, #a21caf, #9333ea 45%, #a855f7); box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.8); }
+.btn--primary:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 14px 36px -8px rgba(168, 85, 247, 0.95); }
+.btn--primary i { font-size: 13px; transition: transform 0.3s ease; }
+.btn--primary:hover i { transform: translateX(4px); }
+.btn--ghost { border: 1px solid rgba(192, 132, 252, 0.45); background: rgba(168, 85, 247, 0.06); }
+.btn--ghost:hover { color: #fff; background: rgba(168, 85, 247, 0.18); }
+
+/* MERN stack */
+.stack { display: flex; margin-top: 16px; }
+.stack__item {
+  width: 40px; height: 40px; border-radius: 50%; margin-left: -8px;
+  display: grid; place-items: center;
+  background: #1a0e2e; border: 2px solid #0f0820;
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.8);
+  transition: transform 0.3s ease;
+}
+.stack__item:first-child { margin-left: 0; }
+.stack__item img { width: 22px; height: 22px; }
+.stack__item:nth-child(2) img { filter: invert(1); }
+.card--mern:hover .stack__item { transform: translateY(-4px); }
+.card--mern:hover .stack__item:nth-child(2) { transition-delay: 0.04s; }
+.card--mern:hover .stack__item:nth-child(3) { transition-delay: 0.08s; }
+.card--mern:hover .stack__item:nth-child(4) { transition-delay: 0.12s; }
+.card--mern:hover .stack__item:nth-child(5) { transition-delay: 0.16s; }
+
+/* Integration flow */
+.flow { display: flex; align-items: center; margin: 16px 0 6px; }
+.flow__node {
+  flex: none; height: 30px; padding: 0 10px; border-radius: 9px;
+  display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700; color: #ddd6ee;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.flow__node--hub { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #9333ea, #6366f1); box-shadow: 0 0 18px rgba(147, 51, 234, 0.7); }
+.flow__line { position: relative; flex: 1; height: 2px; margin: 0 4px; background: rgba(192, 132, 252, 0.2); overflow: hidden; border-radius: 2px; }
+.flow__line i { position: absolute; top: 0; left: -30%; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, #e9d5ff, transparent); animation: packet 1.8s linear infinite; }
+.flow__line:last-of-type i { animation-delay: 0.9s; }
+@keyframes packet { to { left: 100%; } }
+
+/* Numbers */
+.num { text-align: left; }
+.num + .num { padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, 0.08); }
+.num b { display: block; font-family: 'Montserrat', sans-serif; font-size: clamp(28px, 2.5vw, 38px); font-weight: 800; line-height: 1; color: #fff; }
+.num b span { color: #c084fc; }
+.num small { display: block; margin-top: 6px; font-size: 12.5px; color: #a8a1ba; }
+
+/* ---------- Marquee ---------- */
+.marquee {
+  margin-top: clamp(16px, 2vh, 22px); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee__track { display: flex; gap: 12px; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(calc(-50% - 6px)); } }
+.marquee__item {
+  display: inline-flex; align-items: center; gap: 9px;
+  height: 38px; padding: 0 15px; border-radius: 999px; white-space: nowrap;
+  font-size: 13px; font-weight: 500; color: #ddd6ee;
+  background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.marquee__item img { width: 18px; height: 18px; }
+.marquee__item i { font-size: 16px; color: #fff; }
+
+/* ---------- Entrance ---------- */
+.ani { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i) * 80ms); }
+.is-in .ani { opacity: 1; transform: none; }
+.is-in .card.ani:hover { transform: translateY(-4px); transition-delay: 0s; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .sk__head { grid-template-columns: 1fr; gap: 14px; }
+  .sk__sub { justify-self: start; max-width: 560px; }
+  .sk__title { max-width: none; }
+  .card--sf { grid-column: span 12; grid-row: auto; }
+  .card--ai { grid-column: span 6; }
+  .card--look { grid-column: span 6; grid-row: span 2; }
+  .card--mern, .card--int { grid-column: span 3; }
+  .card--num { grid-column: span 12; }
+}
+@media (max-width: 860px) {
+  .sk { min-height: auto; padding: clamp(40px, 6vh, 64px) 0; }
+  .card--ai, .card--look { grid-column: span 12; }
+  .card--mern, .card--int { grid-column: span 6; }
+  .card--look { grid-row: auto; }
+  .sf-vis { min-height: 220px; }
+}
+@media (max-width: 560px) {
+  .sk__wrap { padding: 0 16px; }
+  .bento { grid-template-columns: 1fr; gap: 12px; }
+  .card--sf, .card--ai, .card--look, .card--mern, .card--int, .card--num { grid-column: auto; grid-row: auto; }
+  .card { padding: 18px; border-radius: 18px; }
+  .sk__title { font-size: clamp(1.45rem, 6vw, 1.9rem); line-height: 1.18; }
+  .sk__sub { font-size: 13.5px; line-height: 1.55; }
+  .sf-vis { min-height: 210px; }
+  .sf-vis__ring--2, .sf-vis__orbit { width: 180px; height: 180px; }
+  .sf-vis__chip { transform: rotate(var(--a)) translate(90px) rotate(calc(-1 * var(--a))); }
+  .sf-vis__chip span { font-size: 11px; padding: 4px 9px; }
+  .card h3 { font-size: 17px; }
+  .card--num { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .num + .num { padding-left: 14px; }
+  .marquee__item { height: 34px; padding: 0 13px; font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .star, .shoot, .ring, .ring-scan, .flow path, .bubble, .orb-wrap, .orb-glow, .orb-swirl, .blink { animation: none; }
+  .grad, .sf-vis__ring--1, .sf-vis__orbit, .sf-vis__chip span, .sf-vis__core, .caret, .flow__line i, .marquee__track { animation: none !important; }
+  .ani { opacity: 1; transform: none; transition: none; }
 }
 </style>
