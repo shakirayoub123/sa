@@ -562,8 +562,8 @@ export default {
   position: absolute;
   left: clamp(20px, 4vw, 32px);
   top: calc(var(--u) * 150);
-  width: calc(var(--u) * 560);
-  max-width: 560px;
+  width: calc(var(--u) * 620);
+  max-width: 620px;
 }
 
 .hbadge {
@@ -584,7 +584,7 @@ export default {
   margin: calc(var(--u) * 26) 0 0;
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
-  font-size: calc(var(--u) * 49);
+  font-size: calc(var(--u) * 46);
   line-height: 1.08;
   letter-spacing: -0.005em;
   color: #fff;
