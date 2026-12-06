@@ -14,8 +14,27 @@
       <div class="scene__frame">
         <img src="../assets/hero-scene.jpg" alt="Shakir Ayoub, Senior Consultant and Salesforce developer, at his desk" class="scene__img" />
 
-        <!-- monitor: scrolling code light -->
-        <span class="fx fx-code"></span>
+        <!-- monitor: live coding IDE & terminal -->
+        <div class="fx fx-editor">
+          <div class="fx-editor__track">
+            <div v-for="(line, idx) in codeLines.concat(codeLines)" :key="'cl' + idx" class="fx-editor__line" :class="{ 'is-active': idx % 10 === 4 }">
+              <span class="ln">{{ (idx % codeLines.length) + 1 }}</span>
+              <span class="lc" v-html="line"></span>
+            </div>
+          </div>
+          <span class="fx-editor__cursor"></span>
+        </div>
+
+        <div class="fx fx-term">
+          <div class="fx-term__bar"><i></i><i></i><i></i><span>zsh — agentforce</span></div>
+          <div class="fx-term__body">
+            <div class="fx-term__track">
+              <p v-for="(t, idx) in termLines.concat(termLines)" :key="'tl' + idx" :class="t.cls">{{ t.text }}</p>
+            </div>
+          </div>
+          <span class="fx-term__prompt">$ <i class="fx-term__blink"></i></span>
+        </div>
+
         <span class="fx fx-screen"></span>
         <!-- city window lights -->
         <span v-for="c in cityLights" :key="'c' + c.id" class="fx-city"
@@ -31,8 +50,9 @@
         <span class="fx fx-laptop"></span>
         <span class="fx fx-books"></span>
         <!-- coffee steam -->
+        <span class="fx-mug-heat"></span>
         <span class="fx-steam">
-          <i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i>
         </span>
         <!-- desk lamp glow on the globe base -->
         <span class="fx fx-lamp"></span>
@@ -139,6 +159,28 @@ export default {
       my: 0,
       dust: [],
       cityLights: [],
+      codeLines: [
+        '<span class="k">import</span> { <span class="v">LightningElement</span>, <span class="v">wire</span> } <span class="k">from</span> <span class="s">\'lwc\'</span>;',
+        '<span class="k">import</span> <span class="f">runAgentAction</span> <span class="k">from</span> <span class="s">\'@salesforce/apex/AgentCtrl.run\'</span>;',
+        '',
+        '<span class="k">export default class</span> <span class="t">CloudAssistant</span> <span class="k">extends</span> <span class="t">LightningElement</span> {',
+        '  <span class="k">@wire</span>(<span class="f">runAgentAction</span>, { <span class="v">orgId</span>: <span class="s">\'$recordId\'</span> })',
+        '  <span class="k">async</span> <span class="f">handleStream</span>({ <span class="v">data</span>, <span class="v">error</span> }) {',
+        '    <span class="k">if</span> (<span class="v">data</span>?.<span class="v">status</span> === <span class="s">\'READY\'</span>) {',
+        '      <span class="k">await</span> <span class="k">this</span>.<span class="f">dispatchSync</span>(<span class="v">data</span>.<span class="v">payload</span>);',
+        '    }',
+        '  }',
+        '}'
+      ],
+      termLines: [
+        { text: '$ sf project deploy start', cls: 't-cmd' },
+        { text: '✓ Deployed ApexClass AgentCtrl (312ms)', cls: 't-ok' },
+        { text: '✓ LWC CloudAssistant compiled', cls: 't-ok' },
+        { text: '$ node server.js --prod', cls: 't-cmd' },
+        { text: '⚡ API Gateway listening :8080', cls: 't-info' },
+        { text: '✓ Agentforce webhook 200 OK', cls: 't-ok' },
+        { text: '● Watching live telemetry...', cls: 't-dim' }
+      ],
       stats: [
         { svg: ICONS.code, value: 5, shown: 0, label: 'Years of Experience' },
         { svg: ICONS.layers, value: 20, shown: 0, label: 'Projects Delivered' },
@@ -248,11 +290,11 @@ export default {
   translate: var(--px, 0px) var(--py, 0px);
   transition: translate 0.8s ease-out;
   -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, #000 14%),
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 14%, #000 28%),
     linear-gradient(180deg, transparent 0%, #000 6%, #000 88%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(90deg, transparent 0%, #000 14%),
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 14%, #000 28%),
     linear-gradient(180deg, transparent 0%, #000 6%, #000 88%, transparent 100%);
   mask-composite: intersect;
   animation: sceneIn 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -268,19 +310,105 @@ export default {
 
 /* live layers, positioned in % of the 1072×700 scene */
 .fx { position: absolute; pointer-events: none; }
-.fx-code {
-  left: 20.6%; top: 37.2%; width: 19.4%; height: 22.6%;
-  background: repeating-linear-gradient(180deg,
-    rgba(125, 211, 252, 0.0) 0 5px, rgba(125, 211, 252, 0.35) 5px 6px,
-    rgba(196, 181, 253, 0.0) 6px 11px, rgba(196, 181, 253, 0.25) 11px 12px);
-  background-size: 100% 240px;
-  mix-blend-mode: screen; opacity: 0.35;
-  transform: perspective(600px) rotateY(14deg);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 70%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 70%, transparent);
-  animation: codeScroll 9s linear infinite;
+
+/* Left monitor: live scrolling syntax-highlighted IDE inside bezel & behind laptop lid */
+.fx-editor {
+  left: 28.5%; top: 40.4%; width: 11.3%; height: 18.4%;
+  overflow: hidden;
+  padding: calc(var(--u) * 3) calc(var(--u) * 4);
+  background: rgba(13, 10, 28, 0.88);
+  transform: perspective(650px) rotateY(14deg) skewY(2.8deg);
+  transform-origin: left top;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 44% 100%, 44% 72%, 0 72%);
+  font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Consolas, monospace;
+  font-size: calc(var(--u) * 3.1);
+  line-height: 1.48;
+  opacity: 0.92;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent);
 }
-@keyframes codeScroll { to { background-position: 0 -240px; } }
+.fx-editor__track {
+  animation: editorScroll 16s linear infinite;
+}
+.fx-editor__line {
+  display: flex; gap: calc(var(--u) * 3); white-space: nowrap;
+  padding: 0 calc(var(--u) * 2);
+}
+.fx-editor__line.is-active {
+  background: rgba(168, 85, 247, 0.22);
+  box-shadow: inset calc(var(--u) * 1) 0 0 #c084fc;
+}
+.fx-editor__line .ln { color: rgba(167, 155, 198, 0.4); min-width: calc(var(--u) * 7); text-align: right; }
+.fx-editor__line .lc { color: rgba(226, 221, 240, 0.9); }
+.fx-editor__line :deep(.k) { color: #c084fc; }
+.fx-editor__line :deep(.t) { color: #fde68a; }
+.fx-editor__line :deep(.f) { color: #38bdf8; }
+.fx-editor__line :deep(.v) { color: #f472b6; }
+.fx-editor__line :deep(.s) { color: #34d399; }
+.fx-editor__cursor {
+  position: absolute; left: 58%; top: 44%;
+  width: calc(var(--u) * 1.1); height: calc(var(--u) * 4.5);
+  background: #e879f9;
+  animation: termBlink 0.9s steps(1) infinite;
+}
+@keyframes editorScroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+/* Right monitor: compact translucent terminal inside desktop screen */
+.fx-term {
+  left: 42.3%; top: 43.4%; width: 10.5%; height: 12.6%;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  background: rgba(12, 10, 24, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: calc(var(--u) * 2.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transform: perspective(650px) rotateY(-8deg) skewY(-0.6deg);
+  font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Consolas, monospace;
+  opacity: 0.9;
+}
+.fx-term__bar {
+  display: flex; align-items: center; gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 2) calc(var(--u) * 4);
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.fx-term__bar i {
+  width: calc(var(--u) * 2.2); height: calc(var(--u) * 2.2); border-radius: 50%;
+  background: rgba(248, 113, 113, 0.85);
+}
+.fx-term__bar i:nth-child(2) { background: rgba(251, 191, 36, 0.85); }
+.fx-term__bar i:nth-child(3) { background: rgba(52, 211, 153, 0.85); }
+.fx-term__bar span {
+  margin-left: calc(var(--u) * 2);
+  font-size: calc(var(--u) * 2.8); color: rgba(226, 221, 240, 0.6);
+}
+.fx-term__body {
+  flex: 1; overflow: hidden;
+  padding: calc(var(--u) * 2.5) calc(var(--u) * 4);
+  font-size: calc(var(--u) * 2.9); line-height: 1.48;
+}
+.fx-term__track { animation: editorScroll 13s linear infinite; }
+.fx-term__track p { margin: 0; white-space: nowrap; }
+.fx-term__track .t-cmd { color: #e2ddf0; }
+.fx-term__track .t-ok { color: #34d399; }
+.fx-term__track .t-info { color: #38bdf8; }
+.fx-term__track .t-dim { color: #c084fc; }
+.fx-term__prompt {
+  display: flex; align-items: center; gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 4) calc(var(--u) * 2);
+  font-size: calc(var(--u) * 3); color: #34d399;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.fx-term__blink {
+  display: inline-block; width: calc(var(--u) * 2.2); height: calc(var(--u) * 3.8);
+  background: #34d399;
+  animation: termBlink 1s steps(1) infinite;
+}
+@keyframes termBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
 .fx-screen {
   left: 18%; top: 33%; width: 40%; height: 32%;
   background: radial-gradient(50% 60% at 50% 50%, rgba(129, 140, 248, 0.35), transparent 70%);
@@ -369,22 +497,42 @@ export default {
 @keyframes sweep { to { background-position: -110% 0; } }
 
 /* coffee steam */
-.fx-steam { position: absolute; left: 42.5%; top: 58%; width: 6%; height: 14%; pointer-events: none; }
-.fx-steam i {
-  position: absolute; bottom: 0; left: 40%;
-  width: 22%; height: 100%;
+.fx-mug-heat {
+  position: absolute;
+  left: 40.8%; top: 71.0%; width: 6.2%; height: 1.6%;
   border-radius: 50%;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(233, 225, 255, 0.45), transparent 70%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 232, 214, 0.42), rgba(233, 213, 255, 0.18) 60%, transparent 80%);
+  mix-blend-mode: screen;
+  filter: blur(3px);
+  pointer-events: none;
+  animation: led 3.2s ease-in-out infinite;
+}
+.fx-steam {
+  position: absolute;
+  left: 40.4%; top: 51%; width: 7.2%; height: 21%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.fx-steam i {
+  position: absolute; bottom: 0; left: 38%;
+  width: 24%; height: 68%;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(50% 55% at 50% 60%, rgba(255, 252, 255, 0.58), rgba(226, 214, 255, 0.25) 55%, transparent 78%);
   filter: blur(5px);
   opacity: 0;
-  animation: steam 4.5s ease-out infinite;
+  transform-origin: bottom center;
+  animation: steamRise 4.2s ease-in-out infinite;
 }
-.fx-steam i:nth-child(2) { left: 18%; animation-delay: 1.5s; }
-.fx-steam i:nth-child(3) { left: 60%; animation-delay: 3s; }
-@keyframes steam {
-  0% { opacity: 0; transform: translateY(30%) scaleX(0.6); }
-  25% { opacity: 0.7; }
-  100% { opacity: 0; transform: translateY(-70%) translateX(30%) scaleX(1.6) skewX(12deg); }
+.fx-steam i:nth-child(2) { left: 18%; width: 22%; height: 62%; animation-delay: 0.9s; animation-duration: 4.6s; }
+.fx-steam i:nth-child(3) { left: 56%; width: 20%; height: 64%; animation-delay: 1.8s; animation-duration: 4.0s; }
+.fx-steam i:nth-child(4) { left: 28%; width: 26%; height: 74%; animation-delay: 2.7s; animation-duration: 5.0s; }
+.fx-steam i:nth-child(5) { left: 48%; width: 22%; height: 70%; animation-delay: 3.4s; animation-duration: 4.4s; }
+@keyframes steamRise {
+  0%   { opacity: 0; transform: translateY(12%) translateX(0) scaleX(0.55) scaleY(0.7); }
+  20%  { opacity: 0.85; transform: translateY(-10%) translateX(-8%) scaleX(0.85) scaleY(0.95) rotate(-4deg); }
+  55%  { opacity: 0.65; transform: translateY(-48%) translateX(14%) scaleX(1.25) scaleY(1.15) rotate(6deg); }
+  85%  { opacity: 0.25; transform: translateY(-82%) translateX(-6%) scaleX(1.55) scaleY(1.3) rotate(-5deg); }
+  100% { opacity: 0; transform: translateY(-105%) translateX(12%) scaleX(1.8) scaleY(1.4) rotate(8deg); }
 }
 
 /* waves */
@@ -441,6 +589,7 @@ export default {
   letter-spacing: -0.005em;
   color: #fff;
   white-space: nowrap;
+  text-shadow: 0 2px 24px rgba(12, 6, 25, 0.75);
 }
 .title .line { display: block; overflow: hidden; padding-bottom: 0.04em; }
 .title .line--last { position: relative; overflow: visible; display: inline-block; }
@@ -562,27 +711,38 @@ export default {
     min-height: 100svh;
     display: flex;
     flex-direction: column;
+    padding-top: 84px;
     padding-bottom: clamp(32px, 6vw, 56px);
   }
   .scene {
-    top: 0;
-    right: 0;
-    left: 0;
-    width: 100%;
-    height: clamp(220px, 44vw, 380px);
-    opacity: 0.45;
-    -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    translate: none;
+    width: calc(100% - 2 * clamp(20px, 5vw, 48px));
+    max-width: 720px;
+    margin: 8px auto 0;
+    height: clamp(200px, 48vw, 340px);
+    border-radius: 20px;
+    overflow: hidden;
+    opacity: 0.92;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+    -webkit-mask-composite: source-over;
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+    mask-composite: add;
   }
-  .scene__img { object-fit: cover; object-position: center; height: 100%; width: 100%; }
+  .scene__img { object-fit: cover; object-position: 65% 18%; height: 100%; width: 100%; }
   .canvas {
     position: relative;
     left: 0;
     top: 0;
     transform: none;
     width: 100%;
+    max-width: none;
     height: auto;
-    padding: clamp(90px, 18vw, 150px) clamp(20px, 5vw, 48px) clamp(32px, 6vw, 56px);
+    padding: 20px clamp(20px, 5vw, 48px) clamp(24px, 5vw, 48px);
     box-sizing: border-box;
   }
   .copy { position: static; width: 100%; max-width: 720px; margin: 0 auto; }
@@ -594,7 +754,7 @@ export default {
   }
   .hbadge__dot { width: 7px; height: 7px; }
   .title {
-    margin: 20px 0 0;
+    margin: 18px 0 0;
     font-size: clamp(1.75rem, 7vw, 3rem);
     line-height: 1.12;
     white-space: normal;
@@ -606,7 +766,7 @@ export default {
     height: clamp(10px, 2.2vw, 16px);
   }
   .hlead {
-    margin: 18px 0 0;
+    margin: 16px 0 0;
     width: 100%;
     max-width: 560px;
     font-size: clamp(14px, 3.6vw, 16.5px);
@@ -615,7 +775,7 @@ export default {
   .pills {
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 22px;
+    margin-top: 20px;
   }
   .pills div {
     height: 36px;
@@ -629,7 +789,7 @@ export default {
   .ctas {
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 26px;
+    margin-top: 24px;
   }
   .hbtn {
     height: 46px;
@@ -645,11 +805,11 @@ export default {
     position: static;
     width: 100%;
     max-width: 720px;
-    margin: clamp(32px, 6vw, 48px) auto 0;
+    margin: clamp(28px, 6vw, 44px) auto 0;
     height: auto;
     grid-template-columns: 1fr 1fr;
-    gap: 22px 18px;
-    padding: 0 clamp(20px, 5vw, 48px);
+    gap: 20px 18px;
+    padding: 0;
     box-sizing: border-box;
   }
   .stat, .stat:first-child {
@@ -668,12 +828,15 @@ export default {
 
 /* ---------- Tablet refinements ---------- */
 @media (min-width: 640px) and (max-width: 1023px) {
-  .scene { height: clamp(260px, 42vw, 420px); opacity: 0.5; }
-  .canvas { padding: clamp(110px, 16vw, 160px) clamp(32px, 6vw, 56px) clamp(40px, 6vw, 56px); }
+  .scene {
+    width: calc(100% - 2 * clamp(32px, 6vw, 56px));
+    height: clamp(250px, 42vw, 380px);
+  }
+  .canvas { padding: 24px clamp(32px, 6vw, 56px) clamp(32px, 6vw, 48px); }
   .stats {
     grid-template-columns: repeat(3, 1fr);
     gap: 24px 20px;
-    padding: 0 clamp(32px, 6vw, 56px);
+    padding: 0;
   }
   .stat:last-child { grid-column: auto; }
   .stat:nth-child(4) { grid-column: 1 / 2; }
@@ -683,12 +846,14 @@ export default {
 
 /* ---------- Small phones ---------- */
 @media (max-width: 480px) {
+  .hero { padding-top: 82px; }
   .scene {
-    height: clamp(180px, 50vw, 240px);
-    opacity: 0.35;
+    width: calc(100% - 36px);
+    height: clamp(175px, 52vw, 230px);
+    border-radius: 16px;
   }
   .canvas {
-    padding: clamp(80px, 22vw, 110px) 18px 32px;
+    padding: 16px 18px 28px;
   }
   .title {
     font-size: clamp(1.6rem, 8vw, 2.2rem);
@@ -701,8 +866,8 @@ export default {
   }
   .stats {
     grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 0 18px;
+    gap: 14px;
+    padding: 0;
   }
   .stat:last-child { grid-column: auto; }
   .stat {
@@ -716,10 +881,10 @@ export default {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene, .scene__frame, .fx, .fx-city, .fx-globe span, .fx-steam i, .dust, .wave,
+  .scene, .scene__frame, .fx, .fx-editor__track, .fx-editor__cursor, .fx-term__track, .fx-term__blink, .fx-city, .fx-globe span, .fx-mug-heat, .fx-steam i, .dust, .wave,
   .hbadge__dot::before, .title__grad, .title .line > .title__grad, .title__swoosh path, .hbtn--primary,
   .stat__icon, .stat__icon :deep(svg), .pi--react { animation: none !important; }
-  .fx-city, .fx-steam i, .dust { display: none; }
+  .fx-city, .fx-mug-heat, .fx-steam i, .dust { display: none; }
   .title .line > span { animation: none; transform: none; opacity: 1; }
   .title__swoosh path { stroke-dashoffset: 0; }
   .rise { animation: none; opacity: 1; transform: none; }

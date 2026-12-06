@@ -1,6 +1,5 @@
 <template>
   <div class="overflow-x-hidden w-full relative bg-[#0B021A] max-w-[100vw]">
-    <Navbar />
     <Header />
     <SkillsVisual />
     <Services />
@@ -15,7 +14,6 @@
 </template>
 
 <script>
-import Navbar from '../components/Navbar.vue'
 import Header from '../components/Header.vue'
 import SkillsVisual from '../components/SkillsVisual.vue'
 import Services from '../components/Services.vue'
@@ -30,7 +28,6 @@ import Footer from '../components/Footer.vue'
 export default {
   name: 'Home',
   components: {
-    Navbar,
     Quotes,
     FAQ,
     Header,

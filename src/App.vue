@@ -1,8 +1,11 @@
 <template>
   <div class="bg-[#0B0410] min-h-screen font-sans text-white selection:bg-[#693B93] selection:text-white">
+    <Navbar />
     <router-view v-slot="{ Component }">
       <transition name="page" mode="out-in">
-        <component :is="Component" />
+        <keep-alive include="Home,About">
+          <component :is="Component" />
+        </keep-alive>
       </transition>
     </router-view>
 
@@ -68,10 +71,10 @@ a i, button i {
 
 /* Page route transition polish */
 .page-enter-active, .page-leave-active {
-  transition: opacity 0.45s var(--ease-standard), transform 0.6s var(--ease-smooth);
+  transition: opacity 0.25s var(--ease-standard), transform 0.3s var(--ease-smooth);
 }
-.page-enter-from { opacity: 0; transform: translateY(14px); }
-.page-leave-to   { opacity: 0; transform: translateY(-10px); }
+.page-enter-from { opacity: 0; transform: translateY(8px); }
+.page-leave-to   { opacity: 0; transform: translateY(-6px); }
 
 /* Smooth scroll between in-page anchors */
 html { scroll-behavior: smooth; }
@@ -84,8 +87,11 @@ html { scroll-behavior: smooth; }
 </style>
 
 <script>
+import Navbar from './components/Navbar.vue'
+
 export default {
   name: 'App',
+  components: { Navbar },
   mounted() {
     window.addEventListener('scroll', () => {
       const moveTopBtn = document.getElementById('moveTop');

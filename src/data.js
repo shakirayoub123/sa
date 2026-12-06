@@ -18,12 +18,12 @@ export const data = {
       name: "Honour Education",
       tagline: "Learning, built for outcomes",
       category: "EdTech Platform",
-      domain: "honoureducation.com",
+      domain: "assessment.honoureducation.online",
       description: "Education technology platform delivering learning programs online. Built the student-facing experience, enrollment flows, and admin dashboards — integrating CRM, payments, and content delivery into a single responsive web app.",
       tools: "React.js, Node.js, MongoDB, Stripe, Salesforce",
       image: "/projects/honour-education.jpg",
       code: "",
-      live: "https://honoureducation.com/",
+      live: "https://assessment.honoureducation.online/",
       featured: true,
     },
     {
@@ -74,6 +74,18 @@ export const data = {
       image: "/projects/yoursecret.jpg",
       code: "",
       live: "https://yoursecret-five.vercel.app/",
+    },
+    {
+      id: 7,
+      name: "InvoiceGenerator",
+      tagline: "Create professional invoices in seconds",
+      category: "SaaS · Productivity Tool",
+      domain: "invoicegenerator-ou7b.onrender.com",
+      description: "Browser-based invoice generation platform for creating and exporting high-quality PDF invoices with zero sign-up required. Features custom brand logo upload, sender and client details, multi-currency selection, live layout preview, and instant PDF download.",
+      tools: "React.js, JavaScript, PDF Export, Tailwind CSS, Render",
+      image: "/projects/invoice-generator.jpg",
+      code: "",
+      live: "https://invoicegenerator-ou7b.onrender.com/",
     }
   ],
 };

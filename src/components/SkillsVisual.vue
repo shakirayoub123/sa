@@ -27,6 +27,56 @@
         </div>
         <aside class="sk__head-r ani" style="--i:4" aria-hidden="true">
           <div class="sk__orb">
+            <span class="sk__orb-aura"></span>
+            <span class="sk__orb-beam"></span>
+            <span class="sk__orb-pulse sk__orb-pulse--1"></span>
+            <span class="sk__orb-pulse sk__orb-pulse--2"></span>
+
+            <!-- Networking lines & lighting data pulses -->
+            <svg class="sk__orb-net" viewBox="0 0 320 320" fill="none">
+              <defs>
+                <linearGradient id="netGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e879f9" />
+                  <stop offset="50%" stop-color="#a855f7" />
+                  <stop offset="100%" stop-color="#38bdf8" />
+                </linearGradient>
+                <filter id="netGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="2.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Mesh chord connections between nodes -->
+              <g class="sk__net-mesh">
+                <path d="M160 21 L305 85 L280 251 L40 251 L15 85 Z" />
+                <path d="M160 21 L280 251 M160 21 L40 251 M305 85 L40 251 M15 85 L280 251" class="sk__net-chord" />
+              </g>
+
+              <!-- Base radial lines from core to each node -->
+              <g class="sk__net-base">
+                <line x1="160" y1="160" x2="160" y2="21" />
+                <line x1="160" y1="160" x2="305" y2="85" />
+                <line x1="160" y1="160" x2="280" y2="251" />
+                <line x1="160" y1="160" x2="40" y2="251" />
+                <line x1="160" y1="160" x2="15" y2="85" />
+              </g>
+
+              <!-- Animated lighting pulses traveling along each link -->
+              <g class="sk__net-pulses" filter="url(#netGlow)">
+                <line x1="160" y1="160" x2="160" y2="21" style="--nd:0s" />
+                <line x1="160" y1="160" x2="305" y2="85" style="--nd:0.6s" />
+                <line x1="160" y1="160" x2="280" y2="251" style="--nd:1.2s" />
+                <line x1="160" y1="160" x2="40" y2="251" style="--nd:1.8s" />
+                <line x1="160" y1="160" x2="15" y2="85" style="--nd:2.4s" />
+              </g>
+
+              <!-- Perimeter packet loop -->
+              <polygon points="160,21 305,85 280,251 40,251 15,85" class="sk__net-loop" filter="url(#netGlow)" />
+            </svg>
+
             <span class="sk__orb-ring sk__orb-ring--1"></span>
             <span class="sk__orb-ring sk__orb-ring--2"></span>
             <span class="sk__orb-ring sk__orb-ring--3"></span>
@@ -328,6 +378,78 @@ export default {
   width: clamp(240px, 24vw, 320px); height: clamp(240px, 24vw, 320px);
   display: grid; place-items: center;
 }
+.sk__orb-aura {
+  position: absolute; inset: -12%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.28) 0%, rgba(124, 58, 237, 0.1) 45%, transparent 70%);
+  filter: blur(18px);
+  animation: auraBreathe 5s ease-in-out infinite;
+}
+.sk__orb-beam {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(192, 132, 252, 0.22) 28deg, rgba(56, 189, 248, 0.16) 44deg, transparent 70deg, transparent 360deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 18%, #000 32%, #000 68%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 18%, #000 32%, #000 68%, transparent 72%);
+  animation: spin 7s linear infinite;
+}
+.sk__orb-pulse {
+  position: absolute; width: 32%; height: 32%; border-radius: 50%; pointer-events: none;
+  border: 1.5px solid rgba(216, 180, 254, 0.55);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+  opacity: 0;
+  animation: orbWave 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.sk__orb-pulse--2 { animation-delay: 1.8s; }
+.sk__orb-net {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  overflow: visible; pointer-events: none; z-index: 1;
+}
+.sk__net-mesh path {
+  stroke: rgba(192, 132, 252, 0.12);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.sk__net-mesh .sk__net-chord {
+  stroke: rgba(168, 85, 247, 0.08);
+}
+.sk__net-base line {
+  stroke: rgba(192, 132, 252, 0.22);
+  stroke-width: 1.25;
+}
+.sk__net-pulses line {
+  stroke: url(#netGrad);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 28 140;
+  stroke-dashoffset: 168;
+  animation: netPulse 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: var(--nd, 0s);
+}
+.sk__net-loop {
+  fill: none;
+  stroke: rgba(216, 180, 254, 0.65);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 45 780;
+  stroke-dashoffset: 825;
+  animation: netLoop 6.5s linear infinite;
+}
+@keyframes auraBreathe {
+  0%, 100% { transform: scale(0.94); opacity: 0.7; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes orbWave {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(3.15); opacity: 0; }
+}
+@keyframes netPulse {
+  0% { stroke-dashoffset: 168; opacity: 0; }
+  15% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { stroke-dashoffset: -28; opacity: 0; }
+}
+@keyframes netLoop {
+  to { stroke-dashoffset: 0; }
+}
 .sk__orb-ring {
   position: absolute; border-radius: 50%;
   border: 1px solid rgba(192, 132, 252, 0.18);
@@ -342,6 +464,11 @@ export default {
   background: radial-gradient(circle at 35% 30%, #d8b4fe, #9333ea 55%, #3b0764);
   box-shadow: 0 0 40px rgba(168, 85, 247, 0.55), inset 0 0 20px rgba(255, 255, 255, 0.25);
   animation: corePulse 4s ease-in-out infinite;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+}
+.sk__orb:hover .sk__orb-core {
+  transform: scale(1.06);
+  box-shadow: 0 0 56px rgba(192, 132, 252, 0.85), inset 0 0 24px rgba(255, 255, 255, 0.35);
 }
 .sk__orb-chip {
   position: absolute; z-index: 3;
@@ -350,15 +477,20 @@ export default {
   background: rgba(16, 8, 32, 0.95);
   border: 1px solid rgba(192, 132, 252, 0.35);
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(168, 85, 247, 0.2);
-  animation: chipFloat 4s ease-in-out infinite;
+  animation: chipFloat 3s ease-in-out infinite, chipGlow 3s ease-in-out infinite;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
-.sk__orb-chip--1 { top: 0; left: 50%; transform: translateX(-50%); color: #1ea1f2; animation-delay: 0s; }
-.sk__orb-chip--2 { top: 20%; right: -6px; color: #61dafb; animation-delay: 0.8s; }
-.sk__orb-chip--3 { bottom: 15%; right: 6%; color: #6cc24a; animation-delay: 1.6s; }
-.sk__orb-chip--4 { bottom: 15%; left: 6%; color: #ffd43b; animation-delay: 2.4s; }
-.sk__orb-chip--5 { top: 20%; left: -6px; color: #f7df1e; animation-delay: 3.2s; }
+.sk__orb-chip--1 { top: 0; left: 50%; transform: translateX(-50%); color: #1ea1f2; animation-delay: 0.35s; }
+.sk__orb-chip--2 { top: 20%; right: -6px; color: #61dafb; animation-delay: 0.95s; }
+.sk__orb-chip--3 { bottom: 15%; right: 6%; color: #6cc24a; animation-delay: 1.55s; }
+.sk__orb-chip--4 { bottom: 15%; left: 6%; color: #ffd43b; animation-delay: 2.15s; }
+.sk__orb-chip--5 { top: 20%; left: -6px; color: #f7df1e; animation-delay: 2.75s; }
 @keyframes chipFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-.sk__orb-chip--1:is(.sk__orb-chip--1) { animation-name: chipFloatX; }
+@keyframes chipGlow {
+  0%, 100% { border-color: rgba(192, 132, 252, 0.32); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.9), 0 0 16px rgba(168, 85, 247, 0.18); }
+  50% { border-color: rgba(232, 121, 249, 0.85); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.9), 0 0 28px rgba(192, 132, 252, 0.65); }
+}
+.sk__orb-chip--1:is(.sk__orb-chip--1) { animation-name: chipFloatX, chipGlow; }
 @keyframes chipFloatX { 0%, 100% { transform: translateX(-50%); } 50% { transform: translateX(-50%) translateY(-6px); } }
 .grad {
   background: linear-gradient(90deg, #a855f7, #c084fc 30%, #f0abfc 50%, #a855f7 70%, #c084fc);
@@ -610,7 +742,7 @@ export default {
 
 @media (prefers-reduced-motion: reduce) {
   .grad, .sf-vis__ring--1, .sf-vis__orbit, .sf-vis__chip span, .sf-vis__core, .caret, .flow__line i, .marquee__track,
-  .sk__orb-ring, .sk__orb-core, .sk__orb-chip { animation: none !important; }
+  .sk__orb-ring, .sk__orb-core, .sk__orb-chip, .sk__orb-aura, .sk__orb-beam, .sk__orb-pulse, .sk__net-pulses line, .sk__net-loop { animation: none !important; }
   .ani { opacity: 1; transform: none; transition: none; }
 }
 </style>

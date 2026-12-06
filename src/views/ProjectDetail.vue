@@ -1,8 +1,5 @@
 <template>
   <div class="bg-[#0B021A] min-h-screen text-white pt-24 md:pt-32 flex flex-col overflow-x-hidden">
-    <!-- Inherits the exact same global navigation -->
-    <Navbar />
-    
     <div class="flex-grow w-full max-w-6xl mx-auto px-6 mb-24 mt-8 md:mt-16" v-if="project">
        
        <!-- Back Navigation Button -->
@@ -87,14 +84,12 @@
 </template>
 
 <script>
-import Navbar from '../components/Navbar.vue'
 import Footer from '../components/Footer.vue'
 import { data } from '@/data'
 
 export default {
   name: 'ProjectDetail',
   components: {
-    Navbar,
     Footer
   },
   data() {
