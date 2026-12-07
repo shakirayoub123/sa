@@ -81,7 +81,12 @@
                 <span>Tell me about your project</span>
               </label>
 
-              <p v-if="error" class="form__err" role="alert"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</p>
+              <div v-if="error" class="form__err" role="alert">
+                <p><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</p>
+                <a v-if="showMailtoFallback" :href="mailtoHref" class="form__mailto">
+                  <i class="fa-regular fa-envelope"></i> Send via Email App
+                </a>
+              </div>
 
               <button type="submit" class="send" :disabled="sending">
                 <span v-if="!sending">Send Message <i class="fa-solid fa-paper-plane"></i></span>
@@ -104,7 +109,7 @@
 
 <script>
 import { collection, addDoc, Timestamp } from 'firebase/firestore'
-import { db } from '../firebase'
+import { db, hasFirebaseConfig } from '../firebase'
 
 export default {
   name: 'Contact',
@@ -116,6 +121,7 @@ export default {
       formSubmitted: false,
       sending: false,
       error: '',
+      showMailtoFallback: false,
       copied: false,
       localTime: '',
       socials: [
@@ -124,6 +130,14 @@ export default {
         { label: 'Stack Overflow', icon: 'fa-brands fa-stack-overflow', url: 'https://stackoverflow.com/users/18450548/shakir-ayoub' },
         { label: 'HackerRank', icon: 'fa-brands fa-hackerrank', url: 'https://www.hackerrank.com/shakirayoubbhat?hr_r=1' }
       ]
+    }
+  },
+  computed: {
+    mailtoHref() {
+      const { name, email, message, topic } = this.form
+      const subject = `New Portfolio Lead from ${name || 'Visitor'} (${topic})`
+      const body = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`
+      return `mailto:shakirayoub0198@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     }
   },
   mounted() {
@@ -151,26 +165,42 @@ export default {
     },
     async handleSubmit() {
       this.error = ''
+      this.showMailtoFallback = false
       const { name, email, message, topic } = this.form
       if (!name || !email || !message) { this.error = 'Please fill in your name, email and message.'; return }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { this.error = 'Please enter a valid email address.'; return }
       this.sending = true
       try {
-        // 1. Firebase backup
-        await addDoc(collection(db, 'portfolioContact'), { name, email, message, topic, datetime: Timestamp.now() })
+        // 1. Email delivery via Web3Forms (FormData avoids CORS preflight)
+        const body = new FormData()
+        body.append('access_key', '2c9a08da-7178-4eb3-a6cf-f80219e96b82')
+        body.append('name', name)
+        body.append('email', email)
+        body.append('topic', topic)
+        body.append('message', message)
+        body.append('subject', `New Portfolio Lead from ${name} (${topic})`)
 
-        // 2. Email delivery via FormSubmit
-        await fetch('https://formsubmit.co/ajax/shakirayoub0198@gmail.com', {
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name, email, topic, message, _subject: `New Portfolio Lead from ${name} (${topic})` })
+          body
         })
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok || data.success === false || data.success === 'false') {
+          throw new Error(data.message || `Request failed with status ${res.status}`)
+        }
+
+        // 2. Optional Firebase backup (non-blocking if unconfigured or offline)
+        if (hasFirebaseConfig) {
+          addDoc(collection(db, 'portfolioContact'), { name, email, message, topic, datetime: Timestamp.now() })
+            .catch(err => console.warn('Firebase backup failed:', err))
+        }
 
         this.formSubmitted = true
         this.form = { name: '', email: '', message: '', topic: this.topics[0] }
       } catch (err) {
         console.error('Error submitting form:', err)
-        this.error = 'Something went wrong sending your message. Please try again, or email me directly.'
+        this.error = 'Something went wrong sending your message. Please try again, or send it directly via your email app.'
+        this.showMailtoFallback = true
       } finally {
         this.sending = false
       }
@@ -332,7 +362,16 @@ export default {
 .field input:focus + span, .field input:not(:placeholder-shown) + span,
 .field textarea:focus + span, .field textarea:not(:placeholder-shown) + span { transform: translateY(-10px) scale(0.78); color: #c084fc; }
 
-.form__err { margin: 0; padding: 10px 14px; border-radius: 12px; font-size: 13.5px; color: #fecaca; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); }
+.form__err { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; padding: 12px 14px; border-radius: 12px; font-size: 13.5px; color: #fecaca; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); }
+.form__err p { margin: 0; }
+.form__mailto {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border-radius: 999px; text-decoration: none;
+  font-size: 13px; font-weight: 600; color: #fff;
+  background: rgba(168, 85, 247, 0.28); border: 1px solid rgba(216, 180, 254, 0.45);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.form__mailto:hover { background: rgba(168, 85, 247, 0.48); transform: translateY(-1px); }
 .send {
   position: relative; overflow: hidden;
   height: 54px; border: 0; border-radius: 999px; cursor: pointer;
